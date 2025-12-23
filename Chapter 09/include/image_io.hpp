@@ -39,7 +39,7 @@ auto load_dataset(const std::string data_folder, const Tensor_2D &Gen, const int
     std::vector<std::string> files;
 
     for (const auto & entry : fs::directory_iterator(data_folder)) {
-        files.push_back(data_folder + entry.path().c_str());
+        files.push_back(data_folder + entry.path().string());
     }
 
     Tensor_3D X(files.size(), image_size, image_size);

@@ -219,7 +219,7 @@ public:
         auto y19 = this->flatten->predict(y18);
         auto y20 = this->dense->predict(y19);
         auto result = this->output_layer->predict(y20);
-        return std::move(result);
+        return result;
     }
 
     const Tensor_2D get_output() const {

@@ -94,7 +94,7 @@ public:
 
         Tensor_2D result = Tensor_2D(Z.dimension(0), Z.dimension(1));
         this->activation_function->evaluate(Z, result);
-        return std::move(result);
+        return result;
     }
 
     /**

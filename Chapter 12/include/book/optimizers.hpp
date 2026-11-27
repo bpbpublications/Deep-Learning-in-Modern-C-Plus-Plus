@@ -64,7 +64,7 @@ public:
         }
         this->S = this->S * grad.constant(this->beta) + grad * grad * grad.constant(1.f - this->beta);
         Tensor<_RANK> result = grad * (this->S + this->S.constant(1e-5)).rsqrt() * grad.constant(-learning_rate);
-        return std::move(result);
+        return result;
     }
 
 private:
@@ -100,7 +100,7 @@ public:
         this->S = this->S + ((grad * grad) - this->S) * grad.constant(1. - this->beta2);
         
         Tensor<_RANK> result = (this->V * grad.constant(-correction)) / (this->S.sqrt() + this->S.constant(1e-7));
-        return std::move(result);
+        return result;
     }
 
 private:

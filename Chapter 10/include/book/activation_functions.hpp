@@ -57,7 +57,7 @@ public:
     {
         auto zero = Z.constant(0.f);
         Tensor<_RANK> result = (Z > zero).select(Z, zero);
-        return std::move(result);
+        return result;
     }
 
     virtual void evaluate(const Tensor<_RANK> &Z, Tensor<_RANK> &target) const
@@ -71,7 +71,7 @@ public:
         auto one = Z.constant(1.f);
         auto zero = Z.constant(0.f);
         Tensor<_RANK> result = (Z > zero).select(one, zero);
-        return std::move(result);
+        return result;
     }
 
     virtual void derivative(const Tensor<_RANK> &Z, Tensor<_RANK> &target) const

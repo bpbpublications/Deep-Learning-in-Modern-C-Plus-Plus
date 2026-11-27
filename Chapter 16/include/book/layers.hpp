@@ -164,7 +164,7 @@ public:
         }
         Tensor_2D result = Tensor_2D(Z.dimension(0), Z.dimension(1));
         this->activation_function->evaluate(Z, result);
-        return std::move(result);
+        return result;
     }
 
     /**
@@ -527,7 +527,7 @@ public:
         std::for_each(std::execution::par_unseq, indexes.begin(), indexes.end(), op);
 
         this->activation_function->evaluate(result, result);
-        return std::move(result);
+        return result;
     }
 
     void update(const TYPE learning_rate, int epoch)
@@ -804,7 +804,7 @@ public:
 
         result.device(this->device) = max_patches.reshape(pre_dims);
 
-        return std::move(result);
+        return result;
     }
 
 private:

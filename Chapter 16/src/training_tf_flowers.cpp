@@ -130,7 +130,7 @@ public:
         auto y7 = this->flatten->predict(y6);
         auto y8 = this->dense->predict(y7);
         auto result = this->output_layer->predict(y8);
-        return std::move(result);
+        return result;
     }
 
     const Tensor_2D get_output() const {

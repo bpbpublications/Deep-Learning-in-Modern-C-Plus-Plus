@@ -135,7 +135,7 @@ public:
         auto y4 = this->flatten->predict(y3);
         auto y5 = this->dense->predict(y4);
         auto result = this->output_layer->predict(y5);
-        return std::move(result);
+        return result;
     }
     
 private:

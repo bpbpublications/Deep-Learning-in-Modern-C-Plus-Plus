@@ -61,7 +61,7 @@ public:
         auto y0 = this->dense_1->predict(input);
         auto y1 = this->dense_2->predict(y0);
         auto result = this->output_layer->predict(y1);
-        return std::move(result);
+        return result;
     }
 
 private:

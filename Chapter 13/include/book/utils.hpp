@@ -70,7 +70,7 @@ namespace book
                 result(i, index) = T(1);
             }
 
-            return std::move(result);
+            return result;
         }
 
     }

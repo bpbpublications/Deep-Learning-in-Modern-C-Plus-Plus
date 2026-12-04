@@ -72,7 +72,7 @@ public:
     {
         Tensor_2D result = TRUE.binaryExpr(PRED, [this](const TYPE expected, const TYPE actual)
                                                     { return this->cwise_derivative(expected, actual); });
-        return std::move(result);
+        return result;
     }
 
 protected:
@@ -116,7 +116,7 @@ public:
         const int M = TRUE.size();
         Tensor_2D result = TRUE.binaryExpr(PRED, [this, &M](const float expected, const float actual)
                                                     { return this->cwise_derivative(expected, actual) / M; });
-        return std::move(result);
+        return result;
     }
 
 protected:

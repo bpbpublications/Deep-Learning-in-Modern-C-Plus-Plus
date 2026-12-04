@@ -55,7 +55,7 @@ public:
     {
         auto zero = Z.constant(0.f);
         Tensor<_RANK> result = (Z > zero).select(Z, zero);
-        return std::move(result);
+        return result;
     }
 
     virtual void evaluate(const Tensor<_RANK> &Z, Tensor<_RANK> &target) const
@@ -69,7 +69,7 @@ public:
         auto one = Z.constant(1.f);
         auto zero = Z.constant(0.f);
         Tensor<_RANK> result = (Z > zero).select(one, zero);
-        return std::move(result);
+        return result;
     }
 
     virtual void derivative(const Tensor<_RANK> &Z, Tensor<_RANK> &target) const
@@ -108,7 +108,7 @@ public:
     {
         Tensor<_RANK> result = Z.constant(0.f);
         result.device(this->device) = Z.cwiseMax(result);
-        return std::move(result);
+        return result;
     }
 
     virtual void evaluate(const Tensor<_RANK> &Z, Tensor<_RANK> &target) const
@@ -119,7 +119,7 @@ public:
     virtual Tensor<_RANK> derivative(const Tensor<_RANK> &Z) const
     {
         Tensor<_RANK> result = Z.unaryExpr(sigmoid_1d_derivative);
-        return std::move(result);
+        return result;
     }
 
     virtual void derivative(const Tensor<_RANK> &Z, Tensor<_RANK> &target) const
